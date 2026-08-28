@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="patient-shell">
+  <header class="patient-header">
+    <h1>{{ patient.name }}’s medicines</h1>
+    <p>Daily schedule, reminders, and compliance status.</p>
+  </header>
+
+  <section class="patient-status-card" style="border-left-color: var(--color-primary);">
+    <div style="display: flex; gap: var(--space-3); align-items: center;">
+      <div style="font-size: 2.3rem;">💊</div>
+      <div>
+        <h2>Keep your medicine plan easy.</h2>
+        <p style="margin: 0; color: var(--color-text-secondary);">Check which doses are taken, upcoming, or missed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="patient-list" style="margin-top: var(--space-4);">
+    <div class="h4">Today’s schedule</div>
+    {% for med in medicines %}
+    <div class="patient-list-item">
+      <div>
+        <strong>{{ med.name }}</strong>
+        <div style="color: var(--color-text-secondary);">{{ med.time }} • {{ med.note }}</div>
+      </div>
+      <span class="pill {% if med.status == 'Taken' %}taken{% elif med.status == 'Upcoming' %}upcoming{% else %}missed{% endif %}">{{ med.status }}</span>
+    </div>
+    {% endfor %}
+  </section>
+
+  <section class="patient-list" style="margin-top: var(--space-4);">
+    <div class="h4">Compliance tracker</div>
+    <div class="patient-summary-card" style="padding: var(--space-4);">
+      <strong>Daily compliance</strong>
+      <div class="value">{{ patient.medicine_adherence }}</div>
+      <span>{{ 'On track' if patient.medicine_adherence|int >= 90 else 'Review needed' }}</span>
+    </div>
+  </section>
+</div>
+
+<nav class="patient-bottom-nav">
+  <a href="/patient/home"><span>🏠</span>Home</a>
+  <a href="/patient/health"><span>❤️</span>Health</a>
+  <a href="/patient/medicines" class="active"><span>💊</span>Medicines</a>
+  <a href="/patient/more"><span>•••</span>More</a>
+</nav>
+{% endblock %}

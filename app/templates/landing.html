@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+
+{% block content %}
+<main class="landing-page">
+  <section class="landing-hero">
+    <div class="landing-hero__copy">
+      <span class="eyebrow">AI-powered senior care</span>
+      <h1>CareCompanion Pro</h1>
+      <p>A premium remote health platform for seniors, caregivers, and doctors — with intelligent monitoring, emergency detection, medication guidance, and live care coordination.</p>
+      <div class="landing-hero__actions">
+        <a href="#features" class="btn btn-primary">See it in action</a>
+        <a href="{{ url_for('auth.login_caregiver') }}" class="btn btn-secondary">Get started</a>
+      </div>
+      <div class="hero-portal-row" style="display:flex;gap:0.75rem;margin-top:1.5rem;flex-wrap:wrap;">
+        <a href="{{ url_for('auth.login_patient') }}" style="display:flex;align-items:center;gap:0.5rem;padding:0.6rem 1.1rem;border-radius:0.6rem;background:#eff6ff;color:#1d4ed8;font-weight:700;font-size:0.82rem;text-decoration:none;border:1.5px solid #bfdbfe;transition:all 0.2s;" onmouseover="this.style.background='#dbeafe'" onmouseout="this.style.background='#eff6ff'">
+          💙 Patient Portal
+        </a>
+        <a href="{{ url_for('auth.login_caregiver') }}" style="display:flex;align-items:center;gap:0.5rem;padding:0.6rem 1.1rem;border-radius:0.6rem;background:#f5f3ff;color:#7c3aed;font-weight:700;font-size:0.82rem;text-decoration:none;border:1.5px solid #ddd6fe;transition:all 0.2s;" onmouseover="this.style.background='#ede9fe'" onmouseout="this.style.background='#f5f3ff'">
+          💜 Caregiver Portal
+        </a>
+        <a href="{{ url_for('auth.login_doctor') }}" style="display:flex;align-items:center;gap:0.5rem;padding:0.6rem 1.1rem;border-radius:0.6rem;background:#ecfdf5;color:#065f46;font-weight:700;font-size:0.82rem;text-decoration:none;border:1.5px solid #a7f3d0;transition:all 0.2s;" onmouseover="this.style.background='#d1fae5'" onmouseout="this.style.background='#ecfdf5'">
+          🩺 Doctor Portal
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <strong>24/7 health monitoring</strong>
+          <span>Simulated smartwatch data, alerts, and sleep trends.</span>
+        </div>
+        <div class="hero-stat">
+          <strong>Smart emergency response</strong>
+          <span>Fall detection, live location, and caregiver escalation.</span>
+        </div>
+        <div class="hero-stat">
+          <strong>Doctor-ready records</strong>
+          <span>Clinical history, prescriptions, and downloadable reports.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="landing-hero__visual">
+      <div class="hero-panel hero-panel--main">
+        <div class="hero-panel__label">Patient home summary</div>
+        <div class="hero-panel__body">
+          <p class="hero-panel__status">You’re doing well today.</p>
+          <div class="hero-panel__grid">
+            <div>
+              <p class="hero-panel__value">85</p>
+              <span>Health score</span>
+            </div>
+            <div>
+              <p class="hero-panel__value">92%</p>
+              <span>Medicine adherence</span>
+            </div>
+            <div>
+              <p class="hero-panel__value">6 / 8</p>
+              <span>Water glasses</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-panel hero-panel--accent">
+        <div class="hero-panel__label">Live care snapshot</div>
+        <div class="hero-panel__mini">
+          <div>
+            <strong>Heart rate</strong>
+            <span>72 BPM</span>
+          </div>
+          <div>
+            <strong>Blood pressure</strong>
+            <span>120/80</span>
+          </div>
+          <div>
+            <strong>SpO₂</strong>
+            <span>98%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="feature-section">
+    <div class="section-header">
+      <span class="eyebrow">Premium platform modules</span>
+      <h2>Designed for patients, caregivers, and doctors.</h2>
+    </div>
+
+    <div class="feature-grid">
+      <article class="card feature-card">
+        <div class="feature-icon">🛡️</div>
+        <h3>Smart Emergency Detection</h3>
+        <p>Detects falls, abnormal vitals, and sends immediate alerts with live location.</p>
+      </article>
+      <article class="card feature-card">
+        <div class="feature-icon">🧠</div>
+        <h3>AI Health Prediction</h3>
+        <p>Risk scoring for blood pressure, sleep, activity, and medicine compliance.</p>
+      </article>
+      <article class="card feature-card">
+        <div class="feature-icon">💊</div>
+        <h3>Smart Medicine Box</h3>
+        <p>Medication schedules, compliance tracking, missed dose alerts, and reminders.</p>
+      </article>
+      <article class="card feature-card">
+        <div class="feature-icon">📍</div>
+        <h3>Geofencing</h3>
+        <p>Define safe zones, track live location, and receive boundary breach notifications.</p>
+      </article>
+      <article class="card feature-card">
+        <div class="feature-icon">📈</div>
+        <h3>Vitals & Trends</h3>
+        <p>Heart rate, SpO₂, blood pressure, sleep, and activity trends in a clean dashboard.</p>
+      </article>
+      <article class="card feature-card">
+        <div class="feature-icon">👩‍⚕️</div>
+        <h3>Doctor Portal</h3>
+        <p>Patient history, prescriptions, ECG reports, appointments, and clinical notes.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="how-it-works-section">
+    <div class="section-header">
+      <span class="eyebrow">Easy care workflow</span>
+      <h2>One connected system from sensor to response.</h2>
+    </div>
+    <div class="how-grid">
+      <div class="how-step">
+        <span>Sensor</span>
+        <p>Smartwatch and IoT devices collect heart rate, SpO₂, sleep, and movement.</p>
+      </div>
+      <div class="how-step">
+        <span>Backend</span>
+        <p>Secure API stores health readings and timestamps every update.</p>
+      </div>
+      <div class="how-step">
+        <span>AI Analysis</span>
+        <p>Risk models evaluate trends, detect anomalies, and generate insights.</p>
+      </div>
+      <div class="how-step">
+        <span>Alert</span>
+        <p>Caregivers and doctors receive fast notifications for real emergencies.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust-section">
+    <div class="section-header">
+      <span class="eyebrow">Trusted care experience</span>
+      <h2>Secure, reliable, and designed for family-first support.</h2>
+    </div>
+    <div class="trust-grid">
+      <div class="trust-card card">
+        <h3>Secure health information</h3>
+        <p>Encrypted data flows from wearable devices to clinician dashboards.</p>
+      </div>
+      <div class="trust-card card">
+        <h3>Privacy-first design</h3>
+        <p>Clear patient controls, optional camera monitoring, and consent-based alerts.</p>
+      </div>
+      <div class="trust-card card">
+        <h3>Device compatibility</h3>
+        <p>Simulated support for smartwatch health sensors, IoT medicine boxes, and GPS tracking.</p>
+      </div>
+      <div class="trust-card card">
+        <h3>Healthcare-grade experience</h3>
+        <p>Accessible typography, large touch targets, and high-contrast patient screens.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="landing-footer">
+    <div>
+      <p class="footer-brand">CareCompanion Pro</p>
+      <p>Intelligent elder care for patients, family members, and clinicians.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#features">Features</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="/patient/home">Patient</a>
+      <a href="/caregiver/dashboard">Caregiver</a>
+      <a href="/doctor/dashboard">Doctor</a>
+    </div>
+  </footer>
+</main>
+{% endblock %}

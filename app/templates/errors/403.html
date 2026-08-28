@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Access Denied — CareCompanion Pro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: linear-gradient(135deg,#f5f3ff,#ede9fe); min-height: 100vh; display: flex; align-items: center; justify-content: center; margin: 0; }
+        .error-card { background: white; padding: 3rem; border-radius: 1.5rem; box-shadow: 0 20px 60px rgba(0,0,0,0.1); max-width: 480px; text-align: center; }
+        .error-icon { font-size: 4rem; margin-bottom: 1rem; }
+        h1 { font-size: 1.75rem; font-weight: 800; color: #1e1b4b; margin-bottom: 0.5rem; }
+        p { color: #6b7280; font-size: 0.95rem; line-height: 1.6; margin-bottom: 2rem; }
+        .btn { display: inline-block; padding: 0.75rem 2rem; border-radius: 0.75rem; font-weight: 700; text-decoration: none; font-size: 0.95rem; background: #7c3aed; color: white; }
+        .btn:hover { background: #6d28d9; }
+    </style>
+</head>
+<body>
+    <div class="error-card">
+        <div class="error-icon">🔒</div>
+        <h1>Access Denied</h1>
+        <p>You don't have permission to view this page. Your account role <strong>{{ role or 'unknown' }}</strong> is not authorized here. Please return to your own dashboard.</p>
+        {% if role == 'patient' %}
+            <a href="{{ url_for('patient.home') }}" class="btn">Go to My Dashboard</a>
+        {% elif role == 'caregiver' %}
+            <a href="{{ url_for('caregiver.dashboard') }}" class="btn">Go to My Dashboard</a>
+        {% elif role == 'doctor' %}
+            <a href="{{ url_for('doctor.dashboard') }}" class="btn">Go to My Dashboard</a>
+        {% else %}
+            <a href="{{ url_for('landing') }}" class="btn">Return to Home</a>
+        {% endif %}
+    </div>
+</body>
+</html>

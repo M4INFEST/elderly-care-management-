@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="patient-shell">
+  <header class="patient-header">
+    <h1>{{ patient.name }}’s health</h1>
+    <p>Live vitals, trends, and easy updates.</p>
+  </header>
+
+  <section class="patient-status-card" style="border-left-color: var(--color-accent-info);">
+    <div style="display: flex; gap: var(--space-3); align-items: center;">
+      <div style="font-size: 2.3rem;">📊</div>
+      <div>
+        <h2>Health details made simple.</h2>
+        <p style="margin: 0; color: var(--color-text-secondary);">See your latest heart rate, blood pressure, oxygen, sleep, and activity in one place.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="patient-summary-grid" style="max-width: 480px; margin: var(--space-4) auto 0; padding: 0 var(--space-3);">
+    <div class="patient-summary-card">
+      <strong>Heart rate</strong>
+      <div class="value">{{ vitals.heart_rate }} BPM</div>
+      <span>Normal</span>
+    </div>
+    <div class="patient-summary-card">
+      <strong>Blood pressure</strong>
+      <div class="value">{{ vitals.blood_pressure }}</div>
+      <span>Normal</span>
+    </div>
+    <div class="patient-summary-card">
+      <strong>SpO₂</strong>
+      <div class="value">{{ vitals.oxygen }}%</div>
+      <span>Normal</span>
+    </div>
+  </section>
+
+  <section class="patient-list">
+    <div class="h4">Trend summaries</div>
+    {% for trend in trends %}
+    <div class="patient-list-item">
+      <div>
+        <strong>{{ trend.label }}</strong>
+        <div style="color: var(--color-text-secondary);">{{ trend.value }}</div>
+      </div>
+      <span class="pill {% if trend.status == 'Good' or trend.status == 'Stable' %}taken{% else %}upcoming{% endif %}">{{ trend.status }}</span>
+    </div>
+    {% endfor %}
+  </section>
+</div>
+
+<nav class="patient-bottom-nav">
+  <a href="/patient/home"><span>🏠</span>Home</a>
+  <a href="/patient/health" class="active"><span>❤️</span>Health</a>
+  <a href="/patient/medicines"><span>💊</span>Medicines</a>
+  <a href="/patient/more"><span>•••</span>More</a>
+</nav>
+{% endblock %}

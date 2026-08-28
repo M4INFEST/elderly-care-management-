@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="patient-emergency-confirm">
+  <section class="card">
+    <h1>Confirm Emergency</h1>
+    <p>Please confirm that you want to alert your caregiver and doctor.</p>
+    <div class="emergency-actions">
+      <button class="btn btn-danger">Confirm Emergency</button>
+      <button class="btn btn-secondary">Cancel</button>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Emergency details</h2>
+    <p>Care team will receive live location, vitals, and medical profile immediately.</p>
+    <ul>
+      <li>Patient name: {{ patient.name }}</li>
+      <li>Condition: Hypertension / Diabetes</li>
+      <li>Preferred contact: {{ patient.phone }}</li>
+    </ul>
+  </section>
+</div>
+{% endblock %}

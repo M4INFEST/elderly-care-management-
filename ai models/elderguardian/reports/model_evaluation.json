@@ -1,0 +1,35 @@
+{
+  "accuracy": 0.926565,
+  "macro_precision": 0.9053874476536315,
+  "macro_recall": 0.8912874002455937,
+  "macro_f1": 0.897982237082612,
+  "train_rows": 800000,
+  "test_rows": 200000,
+  "train_time_seconds": 80.89646077156067,
+  "inference_ms_per_sample": 0.03514149308204651,
+  "model_size_mb": 3.0762596130371094,
+  "confusion_matrix_labels": [
+    "LOW",
+    "MEDIUM",
+    "HIGH"
+  ],
+  "confusion_matrix": [
+    [
+      117927,
+      5305,
+      17
+    ],
+    [
+      5079,
+      54782,
+      1635
+    ],
+    [
+      24,
+      2627,
+      12604
+    ]
+  ],
+  "classification_report": "              precision    recall  f1-score   support\n\n        HIGH       0.88      0.83      0.85     15255\n         LOW       0.96      0.96      0.96    123249\n      MEDIUM       0.87      0.89      0.88     61496\n\n    accuracy                           0.93    200000\n   macro avg       0.91      0.89      0.90    200000\nweighted avg       0.93      0.93      0.93    200000\n",
+  "note": "Labels derived from the real published NEWS2 clinical scoring algorithm applied to sampled vitals with simulated sensor noise. This is a measured result on a held-out test set, not an assumed figure."
+}

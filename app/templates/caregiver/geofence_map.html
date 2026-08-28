@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="caregiver-layout">
+  <aside class="caregiver-sidebar">
+    <h3>Caregiver</h3>
+    <nav>
+      <a href="/caregiver/dashboard">Overview</a>
+      <a href="/caregiver/vitals_trends">Vitals</a>
+      <a href="/caregiver/reports">Reports</a>
+      <a href="/caregiver/geofence_map" class="active">Geofence Map</a>
+      <a href="/caregiver/settings">Settings</a>
+    </nav>
+  </aside>
+  <main class="caregiver-main">
+    <section class="caregiver-card caregiver-map-panel">
+      <h3>Safe zone monitoring</h3>
+      <div class="map-placeholder">Map placeholder with safe zone and patient location</div>
+    </section>
+    <section class="caregiver-card">
+      <h3>Boundary breach history</h3>
+      <div style="display: grid; gap: var(--space-3); margin-top: var(--space-3);">
+        <div style="padding: var(--space-3); border: 1px solid var(--color-border); border-radius: 16px;">No breaches in the last 24 hours.</div>
+        <div style="padding: var(--space-3); border: 1px solid var(--color-border); border-radius: 16px;">Safe zone radius: 800m</div>
+      </div>
+    </section>
+    <section class="caregiver-card">
+      <button class="btn btn-primary" style="width: 100%;">Edit Safe Zone</button>
+    </section>
+  </main>
+</div>
+{% endblock %}

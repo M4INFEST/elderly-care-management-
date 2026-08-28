@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="caregiver-layout">
+  <aside class="caregiver-sidebar">
+    <h3>Caregiver</h3>
+    <nav>
+      <a href="{{ url_for('caregiver.dashboard') }}">Overview</a>
+      <a href="{{ url_for('caregiver.vitals_trends') }}">Vitals</a>
+      <a href="{{ url_for('caregiver.reports') }}">Reports</a>
+      <a href="{{ url_for('caregiver.geofence_map') }}">Geofence Map</a>
+      <a href="{{ url_for('caregiver.alerts') }}" class="active">Alerts</a>
+    </nav>
+  </aside>
+  <main class="caregiver-main">
+    <header class="section-header">
+      <span class="eyebrow">Alerts</span>
+      <h1>Active care alerts</h1>
+    </header>
+    {% for alert_item in alerts %}
+    <div class="card alert-card">
+      <h2>{{ alert_item.title }}</h2>
+      <p>{{ alert_item.detail }}</p>
+      <span class="badge {% if alert_item.status == 'Urgent' %}danger{% elif alert_item.status == 'Review' %}caution{% else %}warning{% endif %}">{{ alert_item.status }}</span>
+    </div>
+    {% endfor %}
+  </main>
+</div>
+{% endblock %}

@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+  .auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--primary-50) 0%, var(--primary-100) 100%);
+    padding: 2rem;
+  }
+  .auth-card {
+    background: white;
+    padding: 3rem;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xl);
+    width: 100%;
+    max-width: 480px;
+    border: 1px solid var(--border-subtle);
+  }
+  .auth-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+  .auth-header h1 {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+  }
+  .auth-header p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+  }
+  .role-selector {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .role-card {
+    border: 2px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1rem 0.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: white;
+  }
+  .role-card:hover {
+    border-color: var(--primary-400);
+    background: var(--primary-50);
+    transform: translateY(-2px);
+  }
+  .role-card.active {
+    border-color: var(--primary-600);
+    background: var(--primary-50);
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.15);
+  }
+  .role-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .role-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+  .auth-form .form-group {
+    margin-bottom: 1.25rem;
+  }
+  .auth-form label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--text-primary);
+  }
+  .auth-form input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: border-color 0.2s ease;
+  }
+  .auth-form input:focus {
+    outline: none;
+    border-color: var(--primary-500);
+    box-shadow: 0 0 0 3px var(--primary-100);
+  }
+  .btn-submit {
+    width: 100%;
+    padding: 0.875rem;
+    background: var(--primary-600);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    margin-top: 1rem;
+  }
+  .btn-submit:hover {
+    background: var(--primary-700);
+  }
+  .flash-messages {
+    margin-bottom: 1.5rem;
+  }
+  .flash {
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+  .flash.error {
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+  }
+</style>
+
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-header">
+      <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">💜</div>
+      <h1>Welcome Back</h1>
+      <p>Log in to access your dashboard</p>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-messages">
+          {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <!-- Quick Role Selector for Demo -->
+    <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px;">Quick Login (Demo)</div>
+    <div class="role-selector">
+      <div class="role-card" onclick="autofill('ramesh@demo.com', 'patient')">
+        <div class="role-icon">👴</div>
+        <div class="role-title">Patient</div>
+      </div>
+      <div class="role-card active" onclick="autofill('priya.caregiver@demo.com', 'caregiver')" id="defaultRole">
+        <div class="role-icon">👩‍👧</div>
+        <div class="role-title">Caregiver</div>
+      </div>
+      <div class="role-card" onclick="autofill('priya.doctor@demo.com', 'doctor')">
+        <div class="role-icon">🩺</div>
+        <div class="role-title">Doctor</div>
+      </div>
+    </div>
+
+    <form method="post" action="{{ url_for('auth.login') }}" class="auth-form">
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input id="email" type="email" name="email" value="priya.caregiver@demo.com" required placeholder="name@example.com">
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input id="password" type="password" name="password" value="password123" required placeholder="••••••••">
+      </div>
+      <button type="submit" class="btn-submit">Sign in securely</button>
+    </form>
+    
+    <p style="text-align: center; margin-top: 1.5rem; font-size: 0.85rem; color: var(--text-secondary);">
+      New to CareCompanion Pro? <a href="{{ url_for('auth.register') }}" style="color: var(--primary-600); font-weight: 600; text-decoration: none;">Create an account</a>
+    </p>
+  </div>
+</div>
+
+<script>
+  function autofill(email, roleType) {
+    document.getElementById('email').value = email;
+    document.getElementById('password').value = 'password123';
+    
+    // Update active state
+    document.querySelectorAll('.role-card').forEach(card => card.classList.remove('active'));
+    event.currentTarget.classList.add('active');
+  }
+</script>
+{% endblock %}

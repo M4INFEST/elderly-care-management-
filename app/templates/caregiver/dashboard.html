@@ -1,0 +1,731 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="app-container">
+    <!-- Left Navigation Sidebar -->
+    <aside class="app-sidebar">
+        <div class="nav-group">
+            <a href="#" class="nav-item active">
+                <div class="nav-item-content">
+                    <span>📊</span> Dashboard
+                </div>
+            </a>
+            <a href="#" class="nav-item">
+                <div class="nav-item-content">
+                    <span>👴</span> My Loved One
+                </div>
+            </a>
+            <a href="#" class="nav-item">
+                <div class="nav-item-content">
+                    <span>❤️</span> Live Health
+                </div>
+            </a>
+            <a href="#" class="nav-item">
+                <div class="nav-item-content">
+                    <span>💊</span> Medicines & Tracking
+                </div>
+            </a>
+            <a href="#" class="nav-item">
+                <div class="nav-item-content">
+                    <span>📍</span> Location & Safety
+                </div>
+            </a>
+            <a href="#" class="nav-item">
+                <div class="nav-item-content">
+                    <span>🔔</span> Alerts & Notifications
+                </div>
+                <span class="nav-badge">3</span>
+            </a>
+            <a href="#" class="nav-item">
+                <div class="nav-item-content">
+                    <span>📅</span> Appointments
+                </div>
+            </a>
+            <a href="#" class="nav-item">
+                <div class="nav-item-content">
+                    <span>🩺</span> Doctor Updates
+                </div>
+            </a>
+            <a href="#" class="nav-item">
+                <div class="nav-item-content">
+                    <span>📈</span> Reports & Trends
+                </div>
+            </a>
+            <a href="#" class="nav-item">
+                <div class="nav-item-content">
+                    <span>👨‍👩‍👧</span> Family Members
+                </div>
+            </a>
+            <a href="#" class="nav-item">
+                <div class="nav-item-content">
+                    <span>⚙️</span> Care Preferences
+                </div>
+            </a>
+            <a href="#" class="nav-item">
+                <div class="nav-item-content">
+                    <span>🔧</span> Settings
+                </div>
+            </a>
+        </div>
+
+        <!-- AI Support Promo Card -->
+        <div class="sidebar-promo-card">
+            <h4>We are here for your family, always.</h4>
+            <p>24/7 AI Health & Safety Companion</p>
+            <button class="btn-promo" id="openAiAssistantBtn">
+                <span>🤖</span> Talk to AI Assistant
+            </button>
+        </div>
+
+        <!-- User Profile Footer -->
+        <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border-subtle); display: flex; align-items: center; gap: 0.75rem;">
+            <div class="user-avatar" style="width: 40px; height: 40px; background: var(--primary-100);">PS</div>
+            <div>
+                <div style="font-weight: 700; font-size: 0.85rem;">Priya Sharma</div>
+                <div style="font-size: 0.725rem; color: var(--text-secondary);">Daughter & Caretaker</div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Body -->
+    <main class="main-content">
+        <!-- Page Title Greeting Header -->
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+            <div>
+                <h1 style="font-size: 1.5rem; font-weight: 800; color: var(--text-primary);">Good Morning, Priya! 👋</h1>
+                <p style="color: var(--text-secondary); font-size: 0.875rem;">Here's how your loved one is doing today.</p>
+            </div>
+        </div>
+
+        <!-- Patient Top Banner Card & Summary (Grid 3-Columns) -->
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 1.25rem;">
+            <!-- Left Banner + Micro Summary -->
+            <div class="patient-hero-banner">
+                <!-- Patient Profile Info -->
+                <div class="patient-profile-box">
+                    <div class="patient-avatar-large" style="background: #e2e8f0; display: flex; align-items: center; justify-content: center; font-size: 2rem;">👴</div>
+                    <div class="patient-info">
+                        <h2>Ramesh Kumar</h2>
+                        <div class="patient-tags">
+                            <span class="tag-pill">68 Years, Male</span>
+                            <span class="tag-pill" style="background: var(--primary-100); color: var(--primary-800);">My Father</span>
+                        </div>
+                        <div style="margin-top: 0.35rem;">
+                            <span class="status-chip-green">
+                                <span class="status-dot"></span> Safe at Home
+                            </span>
+                        </div>
+                        <div style="font-size: 0.7rem; color: var(--text-muted); margin-top: 4px;">Last updated: Just now</div>
+                        <a href="#" class="link-btn" style="margin-top: 0.5rem; font-size: 0.775rem;">View Full Profile &rsaquo;</a>
+                    </div>
+                </div>
+
+                <!-- Overall Status Shield -->
+                <div class="overall-status-card">
+                    <div class="shield-icon">✓</div>
+                    <div style="font-weight: 800; font-size: 1.05rem; color: var(--color-success);">All Good</div>
+                    <div style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 2px;">Your father is doing well today.</div>
+                </div>
+
+                <!-- Today's Summary (6 Micro Stats) -->
+                <div class="today-summary-grid">
+                    <div class="mini-stat-item">
+                        <div class="mini-stat-icon" style="background: var(--color-success-bg); color: var(--color-success);">🛡️</div>
+                        <div>
+                            <div class="mini-stat-val">85 <span style="font-size: 0.7rem; color: var(--text-muted);">/100</span></div>
+                            <div class="mini-stat-label">Health Score • Excellent</div>
+                        </div>
+                    </div>
+                    <div class="mini-stat-item">
+                        <div class="mini-stat-icon" style="background: var(--primary-50); color: var(--primary-600);">💊</div>
+                        <div>
+                            <div class="mini-stat-val">2/3</div>
+                            <div class="mini-stat-label">Medicine • Taken</div>
+                        </div>
+                    </div>
+                    <div class="mini-stat-item">
+                        <div class="mini-stat-icon" style="background: var(--color-info-bg); color: var(--color-info);">💧</div>
+                        <div>
+                            <div class="mini-stat-val">6/8</div>
+                            <div class="mini-stat-label">Water Intake • Glasses</div>
+                        </div>
+                    </div>
+                    <div class="mini-stat-item">
+                        <div class="mini-stat-icon" style="background: #ecfdf5; color: #059669;">👟</div>
+                        <div>
+                            <div class="mini-stat-val">4,532</div>
+                            <div class="mini-stat-label">Steps • Good</div>
+                        </div>
+                    </div>
+                    <div class="mini-stat-item">
+                        <div class="mini-stat-icon" style="background: #f5f3ff; color: #7c3aed;">🌙</div>
+                        <div>
+                            <div class="mini-stat-val">7h 15m</div>
+                            <div class="mini-stat-label">Sleep • Good</div>
+                        </div>
+                    </div>
+                    <div class="mini-stat-item">
+                        <div class="mini-stat-icon" style="background: #fffbe6; color: #d97706;">😊</div>
+                        <div>
+                            <div class="mini-stat-val">Good</div>
+                            <div class="mini-stat-label">Mood</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column Sticky AI Family Assistant Card (Image 1 Top Right) -->
+            <div class="ai-assistant-card">
+                <div class="ai-header">
+                    <div>
+                        <div style="font-weight: 800; font-size: 1rem;">AI Family Assistant</div>
+                        <div style="font-size: 0.725rem; opacity: 0.9;">Powered by CareCompanion AI ✨</div>
+                    </div>
+                    <div class="ai-bot-avatar">🤖</div>
+                </div>
+                <div class="ai-body">
+                    <div class="ai-chat-bubble">
+                        <strong>Hello Priya! 👋</strong><br>
+                        Your father missed his afternoon medicine. Please remind him.
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 0.4rem;">
+                        <button class="quick-prompt-pill" onclick="sendAiMessage('Should I be worried?')">
+                            <span>💜</span> Should I be worried?
+                        </button>
+                        <button class="quick-prompt-pill" onclick="sendAiMessage('Tips to improve his water intake')">
+                            <span>💧</span> Tips to improve his water intake
+                        </button>
+                        <button class="quick-prompt-pill" onclick="sendAiMessage('Best time for a video call?')">
+                            <span>🎥</span> Best time for a video call?
+                        </button>
+                    </div>
+                    <button class="btn-ai-action" onclick="openFullAiChat()">
+                        <span>💬</span> Chat with AI Assistant &rarr;
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Live Health Overview Header & 7 Vitals Cards (Image 1 Middle Row) -->
+        <div>
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
+                <h3 style="font-size: 1rem; font-weight: 700; color: var(--text-primary);">Live Health Overview</h3>
+                <div style="font-size: 0.75rem; color: var(--text-muted); display: flex; align-items: center; gap: 0.4rem;">
+                    All vitals updated just now <span class="status-dot"></span>
+                </div>
+            </div>
+
+            <!-- 7 Vitals Cards Grid -->
+            <div class="vitals-grid-7">
+                <!-- 1. Heart Rate -->
+                <div class="vital-card">
+                    <div>
+                        <div class="vital-icon-title"><span>❤️</span> Heart Rate</div>
+                        <div class="vital-value-main">72 <span class="vital-unit">bpm</span></div>
+                        <span class="badge badge-success">Normal</span>
+                    </div>
+                    <div>
+                        <canvas id="sparkline-hr" class="vital-sparkline"></canvas>
+                        <div class="vital-change">vs yesterday &uarr; 2 bpm</div>
+                    </div>
+                </div>
+
+                <!-- 2. Blood Pressure -->
+                <div class="vital-card">
+                    <div>
+                        <div class="vital-icon-title"><span>🩺</span> Blood Pressure</div>
+                        <div class="vital-value-main">120/80 <span class="vital-unit">mmHg</span></div>
+                        <span class="badge badge-success">Normal</span>
+                    </div>
+                    <div>
+                        <canvas id="sparkline-bp" class="vital-sparkline"></canvas>
+                        <div class="vital-change" style="color: var(--primary-600);">vs yesterday &darr; 5 mmHg</div>
+                    </div>
+                </div>
+
+                <!-- 3. SpO2 -->
+                <div class="vital-card">
+                    <div>
+                        <div class="vital-icon-title"><span>🫁</span> SpO₂</div>
+                        <div class="vital-value-main">98<span class="vital-unit">%</span></div>
+                        <span class="badge badge-success">Normal</span>
+                    </div>
+                    <div>
+                        <canvas id="sparkline-spo2" class="vital-sparkline"></canvas>
+                        <div class="vital-change">vs yesterday &uarr; 1%</div>
+                    </div>
+                </div>
+
+                <!-- 4. Temperature -->
+                <div class="vital-card">
+                    <div>
+                        <div class="vital-icon-title"><span>🌡️</span> Temperature</div>
+                        <div class="vital-value-main">36.6 <span class="vital-unit">°C</span></div>
+                        <span class="badge badge-success">Normal</span>
+                    </div>
+                    <div>
+                        <canvas id="sparkline-temp" class="vital-sparkline"></canvas>
+                        <div class="vital-change" style="color: var(--text-muted);">vs yesterday &darr; 0.2 °C</div>
+                    </div>
+                </div>
+
+                <!-- 5. Sleep Score -->
+                <div class="vital-card">
+                    <div>
+                        <div class="vital-icon-title"><span>🌙</span> Sleep Score</div>
+                        <div class="vital-value-main">7h 15m</div>
+                        <span class="badge badge-primary">Good</span>
+                    </div>
+                    <div>
+                        <canvas id="sparkline-sleep" class="vital-sparkline"></canvas>
+                        <div class="vital-change">vs yesterday &uarr; 30m</div>
+                    </div>
+                </div>
+
+                <!-- 6. Steps -->
+                <div class="vital-card">
+                    <div>
+                        <div class="vital-icon-title"><span>👟</span> Steps</div>
+                        <div class="vital-value-main">4,532</div>
+                        <span class="badge badge-success">Good</span>
+                    </div>
+                    <div>
+                        <canvas id="sparkline-steps" class="vital-sparkline"></canvas>
+                        <div class="vital-change">vs yesterday &uarr; 632</div>
+                    </div>
+                </div>
+
+                <!-- 7. Water Intake (Visual SVG Glasses) -->
+                <div class="vital-card">
+                    <div>
+                        <div class="vital-icon-title"><span>💧</span> Water Intake</div>
+                        <div class="vital-value-main">6 <span class="vital-unit">/ 8 Glasses</span></div>
+                        <!-- 6 filled blue glasses & 2 empty glasses -->
+                        <div class="water-glasses-row">
+                            <div class="glass-icon filled"></div>
+                            <div class="glass-icon filled"></div>
+                            <div class="glass-icon filled"></div>
+                            <div class="glass-icon filled"></div>
+                            <div class="glass-icon filled"></div>
+                            <div class="glass-icon filled"></div>
+                            <div class="glass-icon"></div>
+                            <div class="glass-icon"></div>
+                        </div>
+                    </div>
+                    <div style="font-size: 0.7rem; color: var(--color-info); font-weight: 600; margin-top: 0.5rem;">
+                        75% of daily goal
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Live Fall Monitoring Card (AI) -->
+        <div class="card" style="margin-bottom: 1.5rem;">
+            <div class="card-header">
+                <div class="card-title"><span>🎥</span> Live Fall Monitoring</div>
+                <div class="status-chip-green">
+                    <span class="status-dot"></span> AI Active
+                </div>
+            </div>
+            <div style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
+                <!-- Video Stream Container -->
+                <div style="flex: 1; min-width: 300px; background: #000; border-radius: var(--radius-md); overflow: hidden; position: relative; min-height: 250px; display: flex; align-items: center; justify-content: center;">
+                    <img id="fallCameraStream" src="/api/fall-detection/video_feed/1" style="width: 100%; height: auto; object-fit: contain; max-height: 400px;" alt="Camera Offline" onerror="this.src=''; this.alt='Camera Feed Unavailable. Set IP or Upload Video.'; this.style.color='white';">
+                    <!-- Overlay if disconnected -->
+                    <div id="cameraOfflineOverlay" style="position: absolute; color: white; display: none; flex-direction: column; align-items: center; justify-content: center;">
+                        <span style="font-size: 2rem;">📷</span>
+                        <p>Camera Not Connected</p>
+                    </div>
+                </div>
+
+                <!-- Camera Controls -->
+                <div style="flex: 0.4; min-width: 250px; display: flex; flex-direction: column; gap: 1rem;">
+                    <div style="background: var(--bg-alt); padding: 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);">
+                        <h4 style="font-size: 0.9rem; margin-bottom: 0.5rem; font-weight: 700;">ESP32-CAM Setup</h4>
+                        <form id="setIpForm" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                            <input type="text" id="cameraIp" placeholder="e.g. 192.168.1.100" class="form-control" style="width: 100%; padding: 0.5rem; border-radius: 4px; border: 1px solid #ccc;">
+                            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.5rem; border: none; border-radius: 4px; background: var(--primary-600); color: white; cursor: pointer;">Connect Camera</button>
+                        </form>
+                    </div>
+
+                    <div style="background: var(--bg-alt); padding: 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);">
+                        <h4 style="font-size: 0.9rem; margin-bottom: 0.5rem; font-weight: 700;">Test AI with Video</h4>
+                        <form id="uploadVideoForm" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                            <input type="file" id="videoFile" accept="video/mp4,video/avi" class="form-control" style="width: 100%;">
+                            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.5rem; border: none; border-radius: 4px; background: var(--primary-600); color: white; cursor: pointer;">Upload & Test</button>
+                        </form>
+                    </div>
+                    
+                    <!-- AI Risk Badge Placeholder -->
+                    <div style="background: var(--bg-alt); padding: 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);">
+                        <h4 style="font-size: 0.9rem; margin-bottom: 0.25rem; font-weight: 700;">ElderGuardian AI Risk</h4>
+                        <div id="aiRiskBadge" class="badge badge-success" style="font-size: 1rem; padding: 0.4rem 0.8rem; margin-top: 0.5rem; display: inline-block;">
+                            Loading...
+                        </div>
+                        <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem;">Continuously analyzing vitals via ML models.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Middle 3-Column Grid Section -->
+        <div class="grid-3-col">
+            <!-- Col 1: Today's Compliance -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title"><span>💊</span> Today's Compliance</div>
+                    <a href="#" class="link-btn">View All</a>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    {% for med in compliance.medicines %}
+                    <div class="check-item">
+                        <div>
+                            <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">{{ med.time }}</span>
+                            <div style="font-weight: 700; font-size: 0.85rem;">{{ med.name }}</div>
+                        </div>
+                        <span class="badge {{ med.badge_class }}">{{ med.status }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Water & Steps Progress Rings -->
+                <div style="display: flex; align-items: center; justify-content: space-around; padding-top: 0.75rem; border-top: 1px solid var(--border-subtle);">
+                    <div style="text-align: center;">
+                        <div class="donut-container">
+                            <canvas id="waterDonut" width="110" height="110"></canvas>
+                            <div class="donut-label" style="color: var(--color-info);">75%</div>
+                        </div>
+                        <div style="font-size: 0.75rem; font-weight: 600;">Water Intake</div>
+                        <div style="font-size: 0.7rem; color: var(--text-muted);">6 of 8 Glasses</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="width: 120px;">
+                            <div style="font-size: 0.75rem; font-weight: 700; margin-bottom: 4px;">Steps Goal</div>
+                            <div style="font-weight: 800; font-size: 0.95rem;">4,532 <span style="font-size: 0.7rem; color: var(--text-muted);">/ 6,000</span></div>
+                            <div style="width: 100%; background: #e2e8f0; height: 8px; border-radius: 4px; overflow: hidden; margin-top: 6px;">
+                                <div style="width: 75%; background: var(--color-success); height: 100%;"></div>
+                            </div>
+                            <div style="font-size: 0.7rem; color: var(--text-muted); margin-top: 4px;">75% completed</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Col 2: Live Location Map Card -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title"><span>📍</span> Live Location</div>
+                    <a href="#" class="link-btn">View Full Map</a>
+                </div>
+                <!-- Simulated Interactive Map Card -->
+                <div style="background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%); height: 190px; border-radius: var(--radius-sm); position: relative; overflow: hidden; border: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: center;">
+                    <!-- Map Roads vector background effect -->
+                    <svg width="100%" height="100%" style="position: absolute; opacity: 0.25;">
+                        <line x1="0" y1="40" x2="300" y2="180" stroke="#0284c7" stroke-width="6"/>
+                        <line x1="100" y1="0" x2="200" y2="200" stroke="#0284c7" stroke-width="4"/>
+                        <circle cx="150" cy="95" r="40" fill="none" stroke="#0284c7" stroke-width="2" stroke-dasharray="4"/>
+                    </svg>
+                    <!-- Pulse Map Marker -->
+                    <div style="position: relative; text-align: center; z-index: 10;">
+                        <div style="width: 48px; height: 48px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-lg); border: 3px solid var(--primary-600); margin: 0 auto;">
+                            👴
+                        </div>
+                        <div class="status-chip-green" style="margin-top: 0.4rem; font-size: 0.7rem;">
+                            🏠 At Home • Updated just now
+                        </div>
+                    </div>
+                </div>
+                <div style="margin-top: 0.85rem; display: flex; align-items: center; justify-content: space-between;">
+                    <div>
+                        <div style="font-weight: 700; font-size: 0.85rem;">Anna Nagar, Chennai, Tamil Nadu</div>
+                        <div style="font-size: 0.725rem; color: var(--text-secondary);">Safe Geofence Area</div>
+                    </div>
+                    <button class="icon-btn" style="width: 32px; height: 32px; font-size: 0.8rem;">🎯</button>
+                </div>
+            </div>
+
+            <!-- Col 3: Upcoming Appointments & Mini Calendar -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title"><span>📅</span> Upcoming Appointments</div>
+                    <a href="#" class="link-btn">View Calendar</a>
+                </div>
+                <!-- Mini Calendar Month Picker -->
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem; font-weight: 700; font-size: 0.8rem;">
+                    <span>&lsaquo;</span>
+                    <span>May 2024</span>
+                    <span>&rsaquo;</span>
+                </div>
+                <div class="mini-calendar">
+                    <div class="cal-day-header">Su</div>
+                    <div class="cal-day-header">Mo</div>
+                    <div class="cal-day-header">Tu</div>
+                    <div class="cal-day-header">We</div>
+                    <div class="cal-day-header">Th</div>
+                    <div class="cal-day-header">Fr</div>
+                    <div class="cal-day-header">Sa</div>
+                    <div class="cal-date"></div><div class="cal-date"></div><div class="cal-date"></div>
+                    <div class="cal-date">1</div><div class="cal-date">2</div><div class="cal-date">3</div><div class="cal-date">4</div>
+                    <div class="cal-date">5</div><div class="cal-date">6</div><div class="cal-date">7</div><div class="cal-date">8</div><div class="cal-date">9</div><div class="cal-date">10</div><div class="cal-date">11</div>
+                    <div class="cal-date">12</div><div class="cal-date">13</div><div class="cal-date">14</div><div class="cal-date">15</div><div class="cal-date active">16</div><div class="cal-date">17</div><div class="cal-date">18</div>
+                </div>
+
+                <!-- Doctor Appointment Item -->
+                {% for appt in appointments %}
+                <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.6rem 0.75rem; background: #f8fafc; border-radius: var(--radius-sm); margin-bottom: 0.4rem; border: 1px solid var(--border-subtle);">
+                    <div style="display: flex; align-items: center; gap: 0.6rem;">
+                        <div class="user-avatar" style="width: 32px; height: 32px; font-size: 0.75rem;">{{ appt.avatar }}</div>
+                        <div>
+                            <div style="font-weight: 700; font-size: 0.8rem;">{{ appt.doctor }}</div>
+                            <div style="font-size: 0.7rem; color: var(--text-secondary);">{{ appt.specialty }} &bull; {{ appt.datetime }}</div>
+                        </div>
+                    </div>
+                    <span class="badge badge-primary">Upcoming</span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Lower Grid Section (Weekly Health Trends, Doctor's Update, Family Circle) -->
+        <div class="grid-3-col">
+            <!-- Weekly Health Trends Line Chart -->
+            <div class="card" style="grid-column: span 1;">
+                <div class="card-header">
+                    <div class="card-title"><span>📈</span> Weekly Health Trends</div>
+                    <a href="#" class="link-btn">View Report</a>
+                </div>
+                <!-- Filter Tabs -->
+                <div style="display: flex; gap: 0.35rem; margin-bottom: 0.85rem;">
+                    <button class="role-pill active" style="font-size: 0.725rem; padding: 0.3rem 0.75rem;">Heart Rate</button>
+                    <button class="role-pill" style="font-size: 0.725rem; padding: 0.3rem 0.75rem; background: #f1f5f9; color: var(--text-secondary);">Blood Pressure</button>
+                    <button class="role-pill" style="font-size: 0.725rem; padding: 0.3rem 0.75rem; background: #f1f5f9; color: var(--text-secondary);">Sleep</button>
+                    <button class="role-pill" style="font-size: 0.725rem; padding: 0.3rem 0.75rem; background: #f1f5f9; color: var(--text-secondary);">Steps</button>
+                </div>
+                <div style="height: 180px;">
+                    <canvas id="weeklyTrendsChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Doctor's Update Card -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title"><span>🩺</span> Doctor's Update</div>
+                    <a href="#" class="link-btn">View All</a>
+                </div>
+                <div class="doctor-note-card">
+                    <div class="user-avatar" style="width: 44px; height: 44px; font-size: 1rem; background: var(--primary-100); color: var(--primary-700);">PS</div>
+                    <div>
+                        <div style="font-weight: 700; font-size: 0.85rem;">Dr. Priya Sharma</div>
+                        <div style="font-size: 0.725rem; color: var(--text-secondary); margin-bottom: 0.35rem;">Cardiologist &bull; 13 May 2024</div>
+                        <div style="font-size: 0.775rem; color: var(--text-primary); line-height: 1.4;">
+                            Overall health is improving. Continue current medication and daily walk. Keep drinking more water.
+                        </div>
+                    </div>
+                </div>
+                <!-- Attachment File Download Card -->
+                <div class="pdf-attachment">
+                    <div style="display: flex; align-items: center; gap: 0.6rem;">
+                        <span style="font-size: 1.25rem;">📄</span>
+                        <div>
+                            <div style="font-weight: 700; font-size: 0.8rem;">Treatment Plan.pdf</div>
+                            <div style="font-size: 0.7rem; color: var(--text-muted);">2.4 MB</div>
+                        </div>
+                    </div>
+                    <button class="icon-btn" style="width: 32px; height: 32px;" title="Download PDF">📥</button>
+                </div>
+            </div>
+
+            <!-- Family Circle Card -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title"><span>👨‍👩‍👧</span> Family Circle</div>
+                    <a href="#" class="link-btn">Manage</a>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 0.65rem; margin-bottom: 1rem;">
+                    {% for member in family %}
+                    <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.5rem 0.75rem; background: #f8fafc; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);">
+                        <div style="display: flex; align-items: center; gap: 0.65rem;">
+                            <div class="user-avatar" style="width: 32px; height: 32px; font-size: 0.75rem;">👤</div>
+                            <div>
+                                <div style="font-weight: 700; font-size: 0.8rem;">{{ member.name }}</div>
+                                <div style="font-size: 0.7rem; color: var(--text-secondary);">{{ member.role }}</div>
+                            </div>
+                        </div>
+                        {% if member.online %}
+                        <span class="badge badge-success">Online</span>
+                        {% else %}
+                        <span class="badge" style="background: #f1f5f9; color: var(--text-muted);">Offline</span>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+                <button class="btn-promo" style="background: white; border: 1px solid var(--primary-300); color: var(--primary-700); box-shadow: none;">
+                    + Invite Family Member
+                </button>
+            </div>
+        </div>
+
+        <!-- Lower Right Grid (Recent Alerts & Quick Actions) -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.25rem;">
+            <!-- Recent Alerts -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title"><span>🔔</span> Recent Alerts</div>
+                    <a href="#" class="link-btn">View All</a>
+                </div>
+                {% for alert in alerts %}
+                <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.6rem 0.75rem; background: #f8fafc; border-radius: var(--radius-sm); margin-bottom: 0.4rem; border: 1px solid var(--border-subtle);">
+                    <div style="display: flex; align-items: center; gap: 0.6rem;">
+                        <span style="font-size: 1.1rem;">{{ alert.icon }}</span>
+                        <div>
+                            <div style="font-weight: 700; font-size: 0.8rem;">{{ alert.title }}</div>
+                            <div style="font-size: 0.7rem; color: var(--text-secondary);">{{ alert.detail }}</div>
+                        </div>
+                    </div>
+                    <span style="font-size: 0.7rem; color: var(--text-muted);">{{ alert.time }}</span>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Quick Actions Grid -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title"><span>⚡</span> Quick Actions</div>
+                </div>
+                <div class="quick-actions-grid">
+                    <button class="quick-act-btn">
+                        <span class="quick-act-icon">🎥</span> Video Call
+                    </button>
+                    <button class="quick-act-btn">
+                        <span class="quick-act-icon">📞</span> Voice Call
+                    </button>
+                    <button class="quick-act-btn">
+                        <span class="quick-act-icon">💬</span> Message
+                    </button>
+                    <button class="quick-act-btn">
+                        <span class="quick-act-icon">⏰</span> Send Reminder
+                    </button>
+                    <button class="quick-act-btn">
+                        <span class="quick-act-icon">📄</span> Health Report
+                    </button>
+                    <button class="quick-act-btn" style="color: var(--color-danger); border-color: rgba(239, 68, 68, 0.3);">
+                        <span class="quick-act-icon">🚨</span> Emergency Call
+                    </button>
+                </div>
+            </div>
+
+            <!-- Care Tips for Today -->
+            <div class="card" style="background: linear-gradient(145deg, #f5f3ff 0%, #ffffff 100%); border-color: var(--primary-200);">
+                <div class="card-header">
+                    <div class="card-title" style="color: var(--primary-800);"><span>💡</span> Care Tips for Today</div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <div style="font-size: 2.5rem;">🫀</div>
+                    <div style="font-size: 0.825rem; color: var(--text-primary); line-height: 1.45;">
+                        Encourage your father to take a short walk after breakfast and drink at least 2 more glasses of water today.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- Sticky Bottom Banner Footer Bar -->
+<footer class="sticky-footer-bar">
+    <div style="display: flex; align-items: center; gap: 0.6rem;">
+        <span>💡</span>
+        <span><strong>Daily Tip:</strong> A 10-minute walk in the morning can improve your loved one's mood and heart health.</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 0.6rem;">
+        <span>Need Help? Call Support:</span>
+        <strong style="font-size: 0.9rem;">1800-123-4567 📞</strong>
+    </div>
+</footer>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // AI Fall Detection Camera Setup
+        const setIpForm = document.getElementById('setIpForm');
+        const uploadVideoForm = document.getElementById('uploadVideoForm');
+        const cameraStream = document.getElementById('fallCameraStream');
+        
+        if (setIpForm) {
+            setIpForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const ip = document.getElementById('cameraIp').value;
+                if (!ip) return;
+                fetch('/api/fall-detection/set_ip', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ camera_id: 1, ip: ip })
+                }).then(res => res.json()).then(data => {
+                    alert(data.message);
+                    // Refresh the image source to force reload stream
+                    cameraStream.src = '/api/fall-detection/video_feed/1?' + new Date().getTime();
+                }).catch(err => alert('Failed to connect to camera IP'));
+            });
+        }
+        
+        if (uploadVideoForm) {
+            uploadVideoForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const fileInput = document.getElementById('videoFile');
+                if (!fileInput.files.length) return;
+                
+                const formData = new FormData();
+                formData.append('file', fileInput.files[0]);
+                formData.append('camera_id', 1);
+                
+                fetch('/api/fall-detection/upload', {
+                    method: 'POST',
+                    body: formData
+                }).then(res => res.json()).then(data => {
+                    alert(data.message);
+                    // Refresh the stream source
+                    cameraStream.src = '/api/fall-detection/video_feed/1?' + new Date().getTime();
+                }).catch(err => alert('Failed to upload video'));
+            });
+        }
+        
+        // ElderGuardian AI Risk Poller
+        const aiRiskBadge = document.getElementById('aiRiskBadge');
+        if (aiRiskBadge) {
+            // Mock fetching the latest vitals & sending to our /api/vitals/ingest
+            // In a real app this would be driven by the IoT listener.
+            // For now, let's just make a manual check with some recent mock values
+            fetch('/api/vitals/ingest', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({
+                    "patient_id": 1,
+                    "device_id": "MOCK-1",
+                    "heart_rate": 72,
+                    "oxygen_level": 98,
+                    "blood_pressure_systolic": 120,
+                    "blood_pressure_diastolic": 80,
+                    "respiration_rate": 16,
+                    "body_temperature": 36.6,
+                    "consciousness": "A",
+                    "supplemental_oxygen": 0
+                })
+            }).then(res => res.json()).then(data => {
+                if (data.status === 'success' && data.ai_assessment) {
+                    const tier = data.ai_assessment.ml_secondary_tier;
+                    aiRiskBadge.textContent = "Risk: " + tier;
+                    if (tier === 'LOW') {
+                        aiRiskBadge.className = 'badge badge-success';
+                    } else if (tier === 'MEDIUM') {
+                        aiRiskBadge.className = 'badge badge-warning';
+                    } else {
+                        aiRiskBadge.className = 'badge badge-danger';
+                    }
+                } else {
+                    aiRiskBadge.textContent = 'Active';
+                }
+            }).catch(err => {
+                aiRiskBadge.textContent = 'Active';
+            });
+        }
+    });
+</script>
+{% endblock %}

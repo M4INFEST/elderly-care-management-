@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="caregiver-layout">
+  <aside class="caregiver-sidebar">
+    <h3>Caregiver</h3>
+    <nav>
+      <a href="/caregiver/dashboard">Overview</a>
+      <a href="/caregiver/vitals_trends" class="active">Vitals</a>
+      <a href="/caregiver/reports">Reports</a>
+      <a href="/caregiver/geofence_map">Geofence Map</a>
+      <a href="/caregiver/settings">Settings</a>
+    </nav>
+  </aside>
+  <main class="caregiver-main">
+    {% for trend in trends %}
+    <section class="caregiver-card">
+      <h3>{{ trend.label }}</h3>
+      <div class="map-placeholder">{{ trend.value }}</div>
+      <span style="color: var(--color-text-secondary);">Status: {{ trend.status }}</span>
+    </section>
+    {% endfor %}
+  </main>
+</div>
+{% endblock %}

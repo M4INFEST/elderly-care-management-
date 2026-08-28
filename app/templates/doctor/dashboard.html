@@ -1,0 +1,341 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="app-container">
+    <!-- Left Navigation Sidebar for Doctor View -->
+    <aside class="app-sidebar">
+        <div class="nav-group">
+            <a href="#" class="nav-item active">
+                <div class="nav-item-content"><span>📊</span> Dashboard</div>
+            </a>
+            <a href="#" class="nav-item">
+                <div class="nav-item-content"><span>👥</span> Patients</div>
+            </a>
+            <a href="#" class="nav-item">
+                <div class="nav-item-content"><span>❤️</span> Live Monitoring</div>
+            </a>
+            <a href="#" class="nav-item">
+                <div class="nav-item-content"><span>💊</span> Prescriptions</div>
+            </a>
+            <a href="#" class="nav-item">
+                <div class="nav-item-content"><span>📅</span> Appointments</div>
+            </a>
+            <a href="#" class="nav-item">
+                <div class="nav-item-content"><span>📄</span> Reports</div>
+            </a>
+            <a href="#" class="nav-item">
+                <div class="nav-item-content"><span>🧪</span> Lab Results</div>
+            </a>
+            <a href="#" class="nav-item">
+                <div class="nav-item-content"><span>🔔</span> Alerts & Emergencies</div>
+                <span class="nav-badge">12</span>
+            </a>
+            <a href="#" class="nav-item">
+                <div class="nav-item-content"><span>🤖</span> AI Assistant</div>
+            </a>
+            <a href="#" class="nav-item">
+                <div class="nav-item-content"><span>⚙️</span> Settings</div>
+            </a>
+        </div>
+
+        <div class="sidebar-promo-card" style="background: linear-gradient(145deg, #f5f3ff 0%, #e0e7ff 100%);">
+            <h4>AI Clinical Assistant</h4>
+            <p>Your AI co-pilot for smarter clinical decisions.</p>
+            <button class="btn-promo">
+                <span>🤖</span> Ask AI Assistant
+            </button>
+        </div>
+
+        <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border-subtle); display: flex; align-items: center; gap: 0.75rem;">
+            <div class="user-avatar" style="width: 40px; height: 40px; background: var(--primary-100);">PS</div>
+            <div>
+                <div style="font-weight: 700; font-size: 0.85rem;">Dr. Priya Sharma</div>
+                <div style="font-size: 0.725rem; color: var(--text-secondary);">Cardiologist</div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <!-- Title Header -->
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+            <div>
+                <h1 style="font-size: 1.5rem; font-weight: 800; color: var(--text-primary);">Good Morning, {{ doctor.name }} 👋</h1>
+                <p style="color: var(--text-secondary); font-size: 0.875rem;">Here's what's happening with your patients today.</p>
+            </div>
+            <div style="display: flex; gap: 0.5rem;">
+                <input type="text" placeholder="Search patient, ID or phone..." style="padding: 0.5rem 1rem; border-radius: var(--radius-full); border: 1px solid var(--border-subtle); width: 260px; font-family: inherit; font-size: 0.825rem;">
+            </div>
+        </div>
+
+        <!-- KPI Summary Cards Row (6 Cards) (Image 3 Top Grid) -->
+        <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.85rem;">
+            <div class="card">
+                <div style="font-size: 0.75rem; color: var(--text-secondary); font-weight: 600;">Total Patients</div>
+                <div style="font-size: 1.6rem; font-weight: 800; margin-top: 4px;">{{ kpis.total_patients }}</div>
+                <div style="font-size: 0.7rem; color: var(--color-success); font-weight: 600;">+{{ kpis.new_this_week }} this week</div>
+            </div>
+            <div class="card" style="background: #fef2f2; border-color: rgba(239, 68, 68, 0.2);">
+                <div style="font-size: 0.75rem; color: var(--color-danger); font-weight: 600;">Critical Patients</div>
+                <div style="font-size: 1.6rem; font-weight: 800; color: var(--color-danger); margin-top: 4px;">{{ kpis.critical_patients }}</div>
+                <div style="font-size: 0.7rem; color: var(--color-danger);">Needs immediate attention</div>
+            </div>
+            <div class="card" style="background: #fffbe6; border-color: rgba(245, 158, 11, 0.2);">
+                <div style="font-size: 0.75rem; color: #d97706; font-weight: 600;">High Risk Patients</div>
+                <div style="font-size: 1.6rem; font-weight: 800; color: #d97706; margin-top: 4px;">{{ kpis.high_risk }}</div>
+                <div style="font-size: 0.7rem; color: #d97706;">Monitor closely</div>
+            </div>
+            <div class="card">
+                <div style="font-size: 0.75rem; color: var(--color-success); font-weight: 600;">Stable Patients</div>
+                <div style="font-size: 1.6rem; font-weight: 800; color: var(--color-success); margin-top: 4px;">{{ kpis.stable_patients }}</div>
+                <div style="font-size: 0.7rem; color: var(--text-muted);">Doing well</div>
+            </div>
+            <div class="card">
+                <div style="font-size: 0.75rem; color: var(--text-secondary); font-weight: 600;">Today's Appointments</div>
+                <div style="font-size: 1.6rem; font-weight: 800; margin-top: 4px;">{{ kpis.today_appointments }}</div>
+                <div style="font-size: 0.7rem; color: var(--primary-600); font-weight: 600;">{{ kpis.upcoming_today }} upcoming</div>
+            </div>
+            <div class="card">
+                <div style="font-size: 0.75rem; color: var(--text-secondary); font-weight: 600;">This Week Consultations</div>
+                <div style="font-size: 1.6rem; font-weight: 800; margin-top: 4px;">{{ kpis.consultations }}</div>
+                <div style="font-size: 0.7rem; color: var(--color-success); font-weight: 600;">{{ kpis.consultations_growth }} vs last week</div>
+            </div>
+        </div>
+
+        <!-- Middle Section: Recent Patients Overview Table & AI Health Summary -->
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 1.25rem;">
+            <!-- Left: Recent Patients Overview Table -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Recent Patients Overview</div>
+                    <div style="display: flex; gap: 0.35rem;">
+                        <button class="role-pill active" style="font-size: 0.725rem; padding: 0.25rem 0.65rem;">All Patients</button>
+                        <button class="role-pill" style="font-size: 0.725rem; padding: 0.25rem 0.65rem; background: #f1f5f9; color: var(--text-secondary);">High Risk</button>
+                        <button class="role-pill" style="font-size: 0.725rem; padding: 0.25rem 0.65rem; background: #f1f5f9; color: var(--text-secondary);">Follow Ups</button>
+                    </div>
+                </div>
+
+                <div class="data-table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Patient</th>
+                                <th>Age / Gender</th>
+                                <th>Health Score</th>
+                                <th>Risk Level</th>
+                                <th>Latest Vitals</th>
+                                <th>Last Update</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for p in patients %}
+                            <tr class="{% if p.selected %}selected{% endif %}">
+                                <td>
+                                    <div style="font-weight: 700;">{{ p.name }}</div>
+                                    <div style="font-size: 0.7rem; color: var(--text-muted);">ID: {{ p.id }}</div>
+                                </td>
+                                <td>{{ p.age_gender }}</td>
+                                <td>
+                                    <span style="font-weight: 800;">{{ p.health_score }}</span> / 100
+                                </td>
+                                <td>
+                                    <span class="badge {{ p.risk_badge }}">{{ p.risk_level }}</span>
+                                </td>
+                                <td>
+                                    <div style="font-size: 0.75rem; font-weight: 600;">❤️ {{ p.hr }} bpm &bull; 🩺 {{ p.bp }}</div>
+                                </td>
+                                <td>{{ p.last_update }}</td>
+                                <td>
+                                    <button class="icon-btn" style="width: 28px; height: 28px; font-size: 0.75rem;">⋮</button>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Right: AI Health Summary -->
+            <div class="ai-assistant-card">
+                <div class="ai-header">
+                    <div>
+                        <div style="font-weight: 800; font-size: 0.95rem;">AI Health Summary</div>
+                        <div style="font-size: 0.7rem; opacity: 0.9;">Powered by CareCompanion AI</div>
+                    </div>
+                    <div class="ai-bot-avatar" style="width: 44px; height: 44px; font-size: 1.4rem;">🧠</div>
+                </div>
+                <div class="ai-body">
+                    <div class="ai-chat-bubble" style="background: var(--primary-gradient); color: white; border: none;">
+                        <strong>Today's AI Insight!</strong><br>
+                        11 patients need immediate attention. 27 patients showing health decline. 5 patients missed their medicines.
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <div class="check-item" style="padding: 0.5rem 0.75rem;">
+                            <div style="font-size: 0.775rem;"><strong>Ramesh Kumar</strong> is at high risk of BP spike.</div>
+                            <button class="link-btn" style="font-size: 0.7rem;">View</button>
+                        </div>
+                        <div class="check-item" style="padding: 0.5rem 0.75rem;">
+                            <div style="font-size: 0.775rem;"><strong>Meena Krishnan</strong> showing irregular sleep pattern.</div>
+                            <button class="link-btn" style="font-size: 0.7rem;">View</button>
+                        </div>
+                        <div class="check-item" style="padding: 0.5rem 0.75rem;">
+                            <div style="font-size: 0.775rem;"><strong>S. Aravind</strong> has improved activity for 5 days.</div>
+                            <button class="link-btn" style="font-size: 0.7rem;">View</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lower Section: Patient Snapshot (Ramesh Kumar) & Vitals Chart & Risk Prediction -->
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 1.25rem;">
+            <!-- Left: Selected Patient Snapshot Details -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Patient Snapshot &minus; {{ patient.name }}</div>
+                    <div style="font-size: 0.75rem; color: var(--text-muted);">Last updated just now</div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 200px 1fr; gap: 1.25rem;">
+                    <!-- Patient Photo & Metadata -->
+                    <div style="background: #f8fafc; padding: 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);">
+                        <div class="user-avatar" style="width: 64px; height: 64px; font-size: 1.8rem; margin-bottom: 0.5rem;">👴</div>
+                        <div style="font-weight: 800; font-size: 1rem;">{{ patient.name }}</div>
+                        <div style="font-size: 0.75rem; color: var(--text-secondary);">{{ patient.age }} / {{ patient.gender }}</div>
+                        <div style="font-size: 0.725rem; color: var(--text-muted); margin-top: 0.5rem;">Phone: {{ patient.phone }}</div>
+                        <div style="font-size: 0.725rem; color: var(--text-muted);">Blood Group: {{ patient.blood_group }}</div>
+                        <div style="font-size: 0.725rem; color: var(--text-muted); margin-top: 0.35rem;">Conditions: {{ patient.conditions }}</div>
+                    </div>
+
+                    <!-- Live Vitals & Adherence Dial -->
+                    <div>
+                        <div class="vitals-grid-7" style="grid-template-columns: repeat(3, 1fr); margin-bottom: 1rem;">
+                            <div class="vital-card">
+                                <div class="vital-icon-title">Heart Rate</div>
+                                <div class="vital-value-main">{{ patient.vitals.hr }} <span class="vital-unit">bpm</span></div>
+                            </div>
+                            <div class="vital-card">
+                                <div class="vital-icon-title">Blood Pressure</div>
+                                <div class="vital-value-main">{{ patient.vitals.bp }} <span class="vital-unit">mmHg</span></div>
+                            </div>
+                            <div class="vital-card">
+                                <div class="vital-icon-title">SpO₂</div>
+                                <div class="vital-value-main">{{ patient.vitals.spo2 }}</div>
+                            </div>
+                            <div class="vital-card">
+                                <div class="vital-icon-title">Temperature</div>
+                                <div class="vital-value-main">{{ patient.vitals.temp }}</div>
+                            </div>
+                            <div class="vital-card">
+                                <div class="vital-icon-title">Resp. Rate</div>
+                                <div class="vital-value-main">{{ patient.vitals.resp }}</div>
+                            </div>
+                            <div class="vital-card">
+                                <div class="vital-icon-title">Blood Sugar</div>
+                                <div class="vital-value-main">{{ patient.vitals.sugar }}</div>
+                            </div>
+                        </div>
+
+                        <!-- Medicine Adherence Donut -->
+                        <div style="display: flex; align-items: center; justify-content: space-between; background: #f8fafc; padding: 0.75rem 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);">
+                            <div>
+                                <div style="font-weight: 700; font-size: 0.85rem;">Medicine Adherence (This Week)</div>
+                                <div style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 2px;">
+                                    Taken: {{ patient.adherence.taken }} &bull; Missed: {{ patient.adherence.missed }} &bull; Pending: {{ patient.adherence.pending }}
+                                </div>
+                            </div>
+                            <div style="font-weight: 800; font-size: 1.4rem; color: var(--color-success);">
+                                {{ patient.adherence.score }}%
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: AI Risk Prediction Card -->
+            <div class="card" style="text-align: center;">
+                <div class="card-title" style="justify-content: center;">AI Risk Prediction</div>
+                <div style="font-size: 0.725rem; color: var(--text-muted); margin-bottom: 0.5rem;">Based on patient data analysis</div>
+
+                <div class="donut-container" style="width: 120px; height: 120px; margin: 0.5rem auto;">
+                    <canvas id="doctorRiskDonut" width="120" height="120"></canvas>
+                    <div class="donut-label" style="color: var(--color-danger); font-size: 1.3rem;">78/100</div>
+                </div>
+                <span class="badge badge-danger">High Risk</span>
+
+                <div style="margin-top: 1rem; font-size: 0.775rem; color: var(--text-primary); text-align: left; background: #f8fafc; padding: 0.75rem; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);">
+                    <strong>Recommended Action:</strong><br>
+                    Monitor BP closely. Lifestyle adjustment and medication review recommended.
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Grid (Critical Alerts, Upcoming Appointments, Lab Reports, Quick Actions) -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.25rem;">
+            <!-- Critical Alerts -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title" style="color: var(--color-danger);">Critical Alerts</div>
+                    <a href="#" class="link-btn">View All</a>
+                </div>
+                {% for alert in alerts %}
+                <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.55rem 0.75rem; background: #fef2f2; border-radius: var(--radius-sm); margin-bottom: 0.4rem; border: 1px solid rgba(239, 68, 68, 0.2);">
+                    <div>
+                        <div style="font-weight: 700; font-size: 0.8rem; color: var(--color-danger);">{{ alert.name }}</div>
+                        <div style="font-size: 0.7rem; color: var(--text-secondary);">{{ alert.detail }}</div>
+                    </div>
+                    <span style="font-size: 0.675rem; color: var(--text-muted);">{{ alert.time }}</span>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Recent Lab Reports -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Recent Lab Reports</div>
+                    <a href="#" class="link-btn">View All</a>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                    <div class="pdf-attachment">
+                        <div>
+                            <div style="font-weight: 700; font-size: 0.8rem;">Complete Blood Count</div>
+                            <div style="font-size: 0.7rem; color: var(--text-muted);">12 May 2024</div>
+                        </div>
+                        <button class="icon-btn" style="width: 28px; height: 28px;">📥</button>
+                    </div>
+                    <div class="pdf-attachment">
+                        <div>
+                            <div style="font-weight: 700; font-size: 0.8rem;">Lipid Profile</div>
+                            <div style="font-size: 0.7rem; color: var(--color-danger);">12 May 2024 &bull; High</div>
+                        </div>
+                        <button class="icon-btn" style="width: 28px; height: 28px;">📥</button>
+                    </div>
+                    <div class="pdf-attachment">
+                        <div>
+                            <div style="font-weight: 700; font-size: 0.8rem;">HbA1c</div>
+                            <div style="font-size: 0.7rem; color: var(--text-muted);">10 May 2024 &bull; 6.8%</div>
+                        </div>
+                        <button class="icon-btn" style="width: 28px; height: 28px;">📥</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Clinical Quick Actions -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Quick Actions</div>
+                </div>
+                <div class="quick-actions-grid">
+                    <button class="quick-act-btn"><span class="quick-act-icon">💊</span> New Prescription</button>
+                    <button class="quick-act-btn"><span class="quick-act-icon">📅</span> Schedule</button>
+                    <button class="quick-act-btn"><span class="quick-act-icon">📤</span> Upload Report</button>
+                    <button class="quick-act-btn"><span class="quick-act-icon">📝</span> Add Note</button>
+                    <button class="quick-act-btn"><span class="quick-act-icon">🕒</span> View History</button>
+                    <button class="quick-act-btn"><span class="quick-act-icon">📄</span> Export PDF</button>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}

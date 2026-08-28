@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareCompanion Pro - Family Care Dashboard</title>
+
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Design System CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+
+    <!-- Chart.js for Vitals Analytics & Radial Charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <!-- Socket.IO Client -->
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body>
+
+    <!-- Sticky Top App Header -->
+    <header class="app-header">
+        <a href="javascript:void(0);" class="brand-section">
+            <div class="brand-icon">
+                {% if active_role == 'doctor' %}🩺{% elif active_role == 'patient' %}💙{% else %}💜{% endif %}
+            </div>
+            <div>
+                <div class="brand-title">CareCompanion Pro</div>
+                <div class="brand-subtitle">
+                    {% if active_role == 'doctor' %}Doctor Portal
+                    {% elif active_role == 'patient' %}Patient Portal
+                    {% else %}Caregiver Portal{% endif %}
+                </div>
+            </div>
+        </a>
+
+        <!-- Portal Identity Chip (Isolated — no switching allowed) -->
+        <div class="portal-identity-chip" style="display: flex; align-items: center; gap: 0.5rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); padding: 0.4rem 1rem; border-radius: 100px; font-size: 0.85rem; font-weight: 700; color: white;">
+            {% if active_role == 'doctor' %}
+                <span style="color:#34d399;">🩺 Clinical Doctor Dashboard</span>
+            {% elif active_role == 'patient' %}
+                <span style="color:#60a5fa;">💙 Secure Patient Portal</span>
+            {% else %}
+                <span style="color:#c4b5fd;">💜 Family Caregiver Dashboard</span>
+            {% endif %}
+        </div>
+
+        <!-- Right Utilities & Metadata -->
+        <div class="header-meta">
+            <!-- Camera / AI Fall Detection Button -->
+            <button onclick="openFallCamModal()" class="icon-btn-cam" title="Live AI Fall Detection Camera" style="display:flex; align-items:center; gap:0.4rem; padding:0.4rem 0.85rem; background:linear-gradient(135deg, #ec4899, #db2777); color:white; border:none; border-radius:0.6rem; font-size:0.8rem; font-weight:700; cursor:pointer; transition:all 0.2s; box-shadow:0 3px 10px rgba(219,39,119,0.3);" onmouseover="this.style.transform='translateY(-1px)'" onmouseout="this.style.transform='none'">
+                <span>📷</span> AI Fall Cam
+            </button>
+
+            <div class="meta-chip">
+                <span>📅</span> <span id="liveHeaderDate">Today</span>
+            </div>
+            <div class="meta-chip">
+                <span>🕒</span> <span id="liveHeaderTime">Live Time</span>
+            </div>
+            <div class="meta-chip">
+                <span id="ws-status-badge" style="display:inline-block; padding:0.2rem 0.6rem; border-radius:100px; background:#10b981; color:white; font-size:0.75rem; font-weight:700;">● Live</span>
+            </div>
+
+            <!-- User Chip & Logout -->
+            <div class="user-profile-chip" style="display:flex; align-items:center; gap:0.75rem;">
+                <div class="user-avatar">
+                    {% if current_user.name %}{{ current_user.name[:2].upper() }}{% elif active_role == 'doctor' %}DR{% elif active_role == 'patient' %}PT{% else %}CG{% endif %}
+                </div>
+                <div style="text-align: left;">
+                    <div style="font-weight: 700; font-size: 0.8rem; line-height: 1.1; color: white;">
+                        {{ current_user.name or ( 'Dr. Priya Sharma' if active_role == 'doctor' else ('Ramesh Kumar' if active_role == 'patient' else 'Priya Sharma')) }}
+                    </div>
+                    <div style="font-size: 0.675rem; color: #94a3b8; text-transform: capitalize;">
+                        {{ active_role or 'User' }}
+                    </div>
+                </div>
+                <a href="{{ url_for('auth.logout') }}" style="margin-left:0.5rem; padding:0.35rem 0.75rem; background:rgba(239,68,68,0.15); color:#fca5a5; border:1px solid rgba(239,68,68,0.3); border-radius:0.5rem; font-size:0.75rem; font-weight:700; text-decoration:none; transition:all 0.2s;" onmouseover="this.style.background='#ef4444';this.style.color='white'" onmouseout="this.style.background='rgba(239,68,68,0.15)';this.style.color='#fca5a5'">
+                    Logout 🚪
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content View Injection -->
+    {% block content %}{% endblock %}
+
+    <!-- Live AI Fall Cam Modal -->
+    <div id="fallCamModal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(15,23,42,0.85); backdrop-filter:blur(6px); z-index:9999; justify-content:center; align-items:center; padding:1.5rem;">
+        <div style="background:#1e293b; border:1px solid #334155; border-radius:1.25rem; width:100%; max-width:760px; color:white; padding:1.75rem; box-shadow:0 25px 50px -12px rgba(0,0,0,0.5); position:relative; overflow:hidden;">
+            <!-- Modal Header -->
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.25rem; border-bottom:1px solid #334155; padding-bottom:1rem;">
+                <div style="display:flex; align-items:center; gap:0.6rem;">
+                    <span style="font-size:1.5rem;">📷</span>
+                    <div>
+                        <h3 style="font-size:1.15rem; font-weight:800; color:white; margin:0;">Live AI Fall Detection Camera</h3>
+                        <p style="font-size:0.78rem; color:#94a3b8; margin:0.2rem 0 0 0;">Powered by YOLOv8 model (<code>ok.pt</code>) &amp; OpenCV computer vision</p>
+                    </div>
+                </div>
+                <button onclick="closeFallCamModal()" style="background:#334155; color:white; border:none; border-radius:0.5rem; width:34px; height:34px; font-weight:700; cursor:pointer; font-size:1rem;">✕</button>
+            </div>
+
+            <!-- Video Player Stream Window -->
+            <div style="background:#0f172a; border-radius:0.75rem; overflow:hidden; border:1px solid #334155; position:relative; text-align:center; min-height:360px; display:flex; align-items:center; justify-content:center;">
+                <img id="fallCamStream" src="/api/fall-detection/video_feed/1" alt="Live AI Fall Stream" style="width:100%; height:auto; max-height:420px; object-fit:contain;" onerror="this.src=''; this.style.display='none'; document.getElementById('camErrorMsg').style.display='block';">
+                <div id="camErrorMsg" style="display:none; color:#f87171; padding:2rem; font-size:0.9rem;">
+                    ⚠️ Camera stream loading or disconnected.
+                </div>
+            </div>
+
+            <!-- Controls Panel (ESP32 IP setup & File upload) -->
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1.25rem;">
+                <!-- ESP32 IP Config -->
+                <div style="background:#0f172a; padding:1rem; border-radius:0.75rem; border:1px solid #334155;">
+                    <label style="font-size:0.78rem; font-weight:700; color:#94a3b8; display:block; margin-bottom:0.4rem;">Connect ESP32-CAM Wi-Fi Stream</label>
+                    <div style="display:flex; gap:0.5rem;">
+                        <input type="text" id="esp32IpInput" placeholder="192.168.1.100" style="flex:1; padding:0.5rem 0.75rem; background:#1e293b; border:1px solid #475569; border-radius:0.4rem; color:white; font-size:0.85rem; outline:none;">
+                        <button onclick="connectEsp32Cam()" style="padding:0.5rem 1rem; background:#2563eb; color:white; border:none; border-radius:0.4rem; font-weight:700; font-size:0.8rem; cursor:pointer;">Connect</button>
+                    </div>
+                </div>
+
+                <!-- Video File Upload Test -->
+                <div style="background:#0f172a; padding:1rem; border-radius:0.75rem; border:1px solid #334155;">
+                    <label style="font-size:0.78rem; font-weight:700; color:#94a3b8; display:block; margin-bottom:0.4rem;">Test Video File Upload (.mp4/.avi)</label>
+                    <div style="display:flex; gap:0.5rem;">
+                        <input type="file" id="fallVideoFileInput" accept="video/*" style="flex:1; font-size:0.75rem; color:#94a3b8;">
+                        <button onclick="uploadFallVideo()" style="padding:0.5rem 1rem; background:#059669; color:white; border:none; border-radius:0.4rem; font-weight:700; font-size:0.8rem; cursor:pointer;">Upload &amp; Detect</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Status Footer -->
+            <div style="margin-top:1rem; display:flex; justify-content:space-between; align-items:center; font-size:0.78rem; color:#94a3b8;">
+                <div id="fallCamStatus">● Status: Model Loaded (ok.pt) • Ready</div>
+                <button onclick="closeFallCamModal()" style="background:transparent; color:#94a3b8; border:none; cursor:pointer; text-decoration:underline;">Close Window</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Script -->
+    <script>
+        function openFallCamModal() {
+            const modal = document.getElementById('fallCamModal');
+            const stream = document.getElementById('fallCamStream');
+            if (modal) {
+                modal.style.display = 'flex';
+                stream.style.display = 'block';
+                stream.src = '/api/fall-detection/video_feed/1?t=' + Date.now();
+            }
+        }
+
+        function closeFallCamModal() {
+            const modal = document.getElementById('fallCamModal');
+            if (modal) modal.style.display = 'none';
+        }
+
+        function connectEsp32Cam() {
+            const ip = document.getElementById('esp32IpInput').value.trim();
+            if (!ip) { alert('Please enter ESP32-CAM IP address'); return; }
+            fetch('/api/fall-detection/set_ip', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ camera_id: 1, ip: ip })
+            })
+            .then(r => r.json())
+            .then(d => {
+                alert(d.message || 'ESP32 Camera Connected!');
+                openFallCamModal();
+            })
+            .catch(e => alert('Failed to connect to ESP32: ' + e));
+        }
+
+        function uploadFallVideo() {
+            const fileInput = document.getElementById('fallVideoFileInput');
+            if (!fileInput.files.length) { alert('Please select a video file first'); return; }
+            const formData = new FormData();
+            formData.append('file', fileInput.files[0]);
+            formData.append('camera_id', '1');
+
+            fetch('/api/fall-detection/upload', {
+                method: 'POST',
+                body: formData
+            })
+            .then(r => r.json())
+            .then(d => {
+                alert(d.message || 'Video uploaded and YOLO Fall Detection started!');
+                openFallCamModal();
+            })
+            .catch(e => alert('Video upload error: ' + e));
+        }
+    </script>
+
+    <!-- Global App JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+</body>
+</html>

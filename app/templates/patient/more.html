@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="patient-shell">
+  <header class="patient-header">
+    <h1>More</h1>
+    <p>Settings, emergency assistance, and important support options.</p>
+  </header>
+
+  <section class="patient-list" style="margin-top: var(--space-4);">
+    {% for item in settings %}
+    <div class="patient-list-item" style="cursor: pointer;" onclick="alert('{{ item.title }} not yet connected.')">
+      <div>
+        <strong>{{ item.title }}</strong>
+        <div style="color: var(--color-text-secondary);">{{ item.description }}</div>
+      </div>
+      <span class="pill upcoming">{{ item.action }}</span>
+    </div>
+    {% endfor %}
+  </section>
+</div>
+
+<nav class="patient-bottom-nav">
+  <a href="/patient/home"><span>🏠</span>Home</a>
+  <a href="/patient/health"><span>❤️</span>Health</a>
+  <a href="/patient/medicines"><span>💊</span>Medicines</a>
+  <a href="/patient/more" class="active"><span>•••</span>More</a>
+</nav>
+{% endblock %}

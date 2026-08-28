@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Login — CareCompanion Pro</title>
+    <meta name="description" content="CareCompanion Pro Doctor Portal — Clinical dashboard for your patients">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; }
+        .hero {
+            background: linear-gradient(145deg, #042f2e 0%, #065f46 60%, #059669 100%);
+            display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+            padding: 4rem; color: white; position: relative; overflow: hidden;
+        }
+        .hero::before {
+            content: ''; position: absolute; width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(52,211,153,0.25), transparent 70%);
+            top: -100px; right: -100px; border-radius: 50%;
+        }
+        .hero::after {
+            content: ''; position: absolute; width: 300px; height: 300px;
+            background: radial-gradient(circle, rgba(16,185,129,0.2), transparent 70%);
+            bottom: -80px; left: 50px; border-radius: 50%;
+        }
+        .hero-icon { font-size: 4rem; margin-bottom: 1.5rem; }
+        .hero h1 { font-size: 2.5rem; font-weight: 800; line-height: 1.2; margin-bottom: 1rem; }
+        .hero p { font-size: 1rem; opacity: 0.8; line-height: 1.6; max-width: 380px; margin-bottom: 2rem; }
+        .hero-feature { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; font-size: 0.9rem; opacity: 0.9; }
+        .hero-feature-dot { width: 8px; height: 8px; background: #6ee7b7; border-radius: 50%; flex-shrink: 0; }
+        .login-panel {
+            background: white; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; padding: 4rem 3rem;
+        }
+        .login-inner { width: 100%; max-width: 400px; }
+        .portal-badge {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: #ecfdf5; color: #065f46; font-size: 0.8rem; font-weight: 700;
+            padding: 0.4rem 0.9rem; border-radius: 100px; border: 1px solid #a7f3d0; margin-bottom: 2rem;
+        }
+        .login-inner h2 { font-size: 1.75rem; font-weight: 800; color: #0f172a; margin-bottom: 0.5rem; }
+        .login-inner .subtitle { color: #64748b; font-size: 0.9rem; margin-bottom: 2.5rem; }
+        .flash-box { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; padding: 0.75rem 1rem; border-radius: 0.5rem; font-size: 0.85rem; margin-bottom: 1.5rem; font-weight: 600; }
+        .form-group { margin-bottom: 1.25rem; }
+        label { display: block; font-size: 0.82rem; font-weight: 700; color: #374151; margin-bottom: 0.4rem; }
+        input[type="email"], input[type="password"] {
+            width: 100%; padding: 0.8rem 1rem; border: 1.5px solid #e2e8f0; border-radius: 0.6rem;
+            font-family: inherit; font-size: 0.95rem; color: #0f172a;
+            transition: border-color 0.2s, box-shadow 0.2s; outline: none; background: #f8fafc;
+        }
+        input[type="email"]:focus, input[type="password"]:focus {
+            border-color: #059669; background: white; box-shadow: 0 0 0 3px rgba(5,150,105,0.1);
+        }
+        .btn-login {
+            width: 100%; padding: 0.9rem;
+            background: linear-gradient(135deg, #047857, #059669);
+            color: white; border: none; border-radius: 0.6rem; font-weight: 700; font-size: 1rem;
+            cursor: pointer; transition: all 0.2s ease; margin-top: 0.75rem;
+            box-shadow: 0 4px 14px rgba(5,150,105,0.35);
+        }
+        .btn-login:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(5,150,105,0.45); }
+        .divider { display: flex; align-items: center; gap: 1rem; margin: 1.5rem 0; color: #94a3b8; font-size: 0.8rem; }
+        .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: #e2e8f0; }
+        .portals { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+        .portal-link {
+            display: flex; flex-direction: column; align-items: center; gap: 0.25rem;
+            padding: 0.75rem; border: 1.5px solid #e2e8f0; border-radius: 0.6rem;
+            text-decoration: none; color: #374151; font-size: 0.78rem; font-weight: 600;
+            transition: all 0.2s; background: #f8fafc;
+        }
+        .portal-link:hover { border-color: #94a3b8; background: white; transform: translateY(-1px); }
+        .portal-link span { font-size: 1.4rem; }
+        .footer-note { text-align: center; margin-top: 2rem; font-size: 0.8rem; color: #94a3b8; }
+        @media (max-width: 768px) { body { grid-template-columns: 1fr; } .hero { display: none; } .login-panel { padding: 2rem 1.5rem; } }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="hero-icon">🩺</div>
+        <h1>Clinical Insight<br>at a Glance</h1>
+        <p>Your complete clinical dashboard — patient vitals, risk scores, medication history, appointments, and lab reports in one place.</p>
+        <div class="hero-feature"><div class="hero-feature-dot"></div> NEWS2 risk scoring for all patients</div>
+        <div class="hero-feature"><div class="hero-feature-dot"></div> Real-time vital trend charts</div>
+        <div class="hero-feature"><div class="hero-feature-dot"></div> Drug interaction alerts</div>
+        <div class="hero-feature"><div class="hero-feature-dot"></div> Exportable patient reports</div>
+    </section>
+
+    <section class="login-panel">
+        <div class="login-inner">
+            <div class="portal-badge">🩺 Doctor Portal</div>
+            <h2>Welcome, Doctor</h2>
+            <p class="subtitle">Sign in to access your clinical dashboard</p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="flash-box">⚠️ {{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="post" action="{{ url_for('auth.login_doctor_post') }}">
+                <div class="form-group">
+                    <label for="email">Clinical Email</label>
+                    <input type="email" id="email" name="email" required placeholder="doctor@hospital.com" autocomplete="email">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required placeholder="••••••••" autocomplete="current-password">
+                </div>
+                <button type="submit" class="btn-login">Sign In as Doctor →</button>
+            </form>
+
+            <div class="divider">or switch portal</div>
+            <div class="portals">
+                <a href="{{ url_for('auth.login_patient') }}" class="portal-link"><span>💙</span> Patient Portal</a>
+                <a href="{{ url_for('auth.login_caregiver') }}" class="portal-link"><span>💜</span> Caregiver Portal</a>
+            </div>
+            <p class="footer-note" style="margin-top:1.5rem;font-size:0.85rem;color:#475569;">
+                Don't have a doctor account? <a href="{{ url_for('auth.register', role='doctor') }}" style="color:#059669;font-weight:700;text-decoration:none;">Sign up as Doctor</a>
+            </p>
+            <p class="footer-note" style="margin-top:0.75rem;">© CareCompanion Pro — Secure Clinical Portal</p>
+        </div>
+    </section>
+</body>
+</html>

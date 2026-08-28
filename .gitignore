@@ -1,0 +1,22 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Local application data
+instance/*.db
+**/uploads/*
+!**/uploads/.gitkeep
+
+# Operating-system and editor files
+.DS_Store
+Thumbs.db
+.vscode/

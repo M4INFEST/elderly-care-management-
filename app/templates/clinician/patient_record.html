@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="clinician-layout">
+  <aside class="clinician-side-panel">
+    <img src="https://via.placeholder.com/320x220.png?text=Patient+Photo" alt="Patient photo">
+    <h2>{{ patient.name }}</h2>
+    <p>{{ patient.age }} years • Blood group {{ patient.blood_group }}</p>
+    <div style="margin: var(--space-4) 0; display: grid; gap: var(--space-2);">
+      <div><strong>Allergies:</strong> {{ patient.allergies }}</div>
+      <div><strong>Conditions:</strong> {{ patient.conditions }}</div>
+      <div><strong>Emergency:</strong> {{ patient.emergency_contact }}</div>
+    </div>
+    <div style="display: flex; gap: var(--space-2);">
+      <a href="#write-prescription" class="btn btn-primary" style="width: 100%;">Write Prescription</a>
+    </div>
+  </aside>
+  <main class="clinician-workspace">
+    <div class="clinician-tabs">
+      <a href="{{ url_for('clinician.patient_record') }}" class="active">Vitals History</a>
+      <a href="#">ECG Reports</a>
+      <a href="#">Medicine & Prescriptions</a>
+      <a href="#">Appointments</a>
+      <a href="#">Clinical Notes</a>
+    </div>
+
+    <section class="clinician-detail-card">
+      <h3>Recent vitals</h3>
+      <div class="clinician-grid-2" style="margin-top: var(--space-3);">
+        <div style="padding: var(--space-4); background: rgba(15,110,92,0.06); border-radius: var(--radius-card);">
+          <strong>Heart rate</strong>
+          <div style="font-size: 2rem; font-weight: 700; margin-top: var(--space-2);">{{ vitals.heart_rate }} BPM</div>
+          <span>Normal</span>
+        </div>
+        <div style="padding: var(--space-4); background: rgba(74,111,165,0.06); border-radius: var(--radius-card);">
+          <strong>Blood pressure</strong>
+          <div style="font-size: 2rem; font-weight: 700; margin-top: var(--space-2);">{{ vitals.blood_pressure }}</div>
+          <span>Stable</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="clinician-detail-card">
+      <h3>Vitals history</h3>
+      <table class="clinician-table">
+        <thead>
+          <tr><th>Date</th><th>Heart Rate</th><th>BP</th><th>SpO₂</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          {% for row in vitals.history %}
+          <tr><td>{{ row.date }}</td><td>{{ row.heart_rate }}</td><td>{{ row.bp }}</td><td>{{ row.spo2 }}</td><td>{{ row.status }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+  </main>
+</div>
+
+<div id="write-prescription" class="prescription-panel">
+  <a href="#" class="close-panel">✕</a>
+  <h2>Write Prescription</h2>
+  <div class="prescription-field">
+    <label for="medication">Medication</label>
+    <input id="medication" type="text" placeholder="Enter medication name">
+  </div>
+  <div class="prescription-field">
+    <label for="dosage">Dosage instructions</label>
+    <textarea id="dosage" rows="4" placeholder="Enter dosage instructions"></textarea>
+  </div>
+  <div class="prescription-field">
+    <label for="notes">Clinical notes</label>
+    <textarea id="notes" rows="4" placeholder="Add notes for the patient"></textarea>
+  </div>
+  <div class="panel-actions">
+    <button class="btn btn-primary">Save prescription</button>
+    <button class="btn btn-secondary">Cancel</button>
+  </div>
+</div>
+{% endblock %}
